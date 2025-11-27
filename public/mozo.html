@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mozo - Pedidos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Notificación Flotante -->
+    <div id="notificacion">¡Un pedido está listo para servir!</div>
+
+    <div class="container">
+        <h2>Panel de Mozo</h2>
+        
+        <!-- Formulario de Nuevo Pedido -->
+        <div style="background: #eee; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+            <h3>Nuevo Pedido</h3>
+            <select id="mesa">
+                <option value="Mesa 1">Mesa 1</option>
+                <option value="Mesa 2">Mesa 2</option>
+                <option value="Mesa 3">Mesa 3</option>
+            </select>
+            <input type="text" id="platos" placeholder="Platos (ej. Hamburguesa, Cola)">
+            <button onclick="enviarPedido()">Enviar a Cocina</button>
+        </div>
+
+        <h3>Mis Pedidos Activos</h3>
+        <div id="lista-pedidos"></div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const lista = document.getElementById('lista-pedidos');
+
+        // 1. Enviar Pedido
+        function enviarPedido() {
+            const mesa = document.getElementById('mesa').value;
+            const platos = document.getElementById('platos').value;
+            if(!platos) return alert("Escribe los platos");
+
+            socket.emit('nuevo_pedido', { mesa, platos });
+            document.getElementById('platos').value = ''; // Limpiar
+        }
+
+        // 2. Escuchar cuando se crea un pedido (para verlo en mi lista)
+        socket.on('pedido_creado', (pedido) => {
+            agregarPedidoEnPantalla(pedido);
+        });
+        
+        // 3. Cargar historial al entrar
+        socket.on('cargar_pedidos', (pedidos) => {
+            lista.innerHTML = '';
+            pedidos.forEach(p => agregarPedidoEnPantalla(p));
+        });
+
+        // 4. Escuchar cambios de estado (NOTIFICACIÓN)
+        socket.on('cambio_estado', (data) => {
+            const card = document.getElementById(`pedido-${data.id}`);
+            const estadoTexto = card.querySelector('.estado-texto');
+            
+            // Actualizar visualmente
+            card.className = `pedido-card estado-${data.estado}`;
+            estadoTexto.innerText = data.estado.toUpperCase();
+
+            // Si está listo, mostrar alerta visual
+            if (data.estado === 'listo') {
+                mostrarNotificacion(`Pedido de la ${card.dataset.mesa} está LISTO`);
+            }
+        });
+
+        // Funciones auxiliares de UI
+        function agregarPedidoEnPantalla(pedido) {
+            const div = document.createElement('div');
+            div.id = `pedido-${pedido.id}`;
+            div.dataset.mesa = pedido.mesa;
+            div.className = `pedido-card estado-${pedido.estado}`;
+            div.innerHTML = `
+                <div class="detalles">
+                    <strong>${pedido.mesa}</strong>: ${pedido.platos} <br>
+                    <small>Estado: <span class="estado-texto">${pedido.estado.toUpperCase()}</span></small>
+                </div>
+            `;
+            lista.prepend(div); // Poner el más nuevo arriba
+        }
+
+        function mostrarNotificacion(texto) {
+            const notif = document.getElementById('notificacion');
+            notif.innerText = texto;
+            notif.style.display = 'block';
+            setTimeout(() => notif.style.display = 'none', 4000);
+        }
+    </script>
+</body>
+</html>

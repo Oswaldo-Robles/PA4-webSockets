@@ -8,7 +8,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Sistema de pedidos en tiempo real",
   "dependencies": {
     "express": "^5.1.0",
     "socket.io": "^4.8.1"
