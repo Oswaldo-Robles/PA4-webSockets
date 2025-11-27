@@ -1,0 +1,113 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 20px;
+}
+
+h1,
+h2 {
+    color: #333;
+    text-align: center;
+}
+
+/* Contenedores */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Login */
+.login-box {
+    max-width: 400px;
+    margin: 100px auto;
+    text-align: center;
+    padding: 40px;
+}
+
+input,
+select,
+button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+button {
+    background-color: #28a745;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    border: none;
+}
+
+button:hover {
+    background-color: #218838;
+}
+
+/* Lista de Pedidos (Cards) */
+.pedido-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: #fff;
+    border-left: 5px solid #ccc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Colores por estado */
+.estado-pendiente {
+    border-left-color: #dc3545;
+    background-color: #fff5f5;
+}
+
+/* Rojo */
+.estado-preparando {
+    border-left-color: #ffc107;
+    background-color: #fffbf0;
+}
+
+/* Amarillo */
+.estado-listo {
+    border-left-color: #28a745;
+    background-color: #f0fff4;
+}
+
+/* Verde */
+
+.detalles {
+    flex-grow: 1;
+}
+
+.acciones {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-cocina {
+    width: auto;
+    padding: 5px 15px;
+    font-size: 0.9em;
+}
+
+/* Notificación flotante */
+#notificacion {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #28a745;
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    display: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
